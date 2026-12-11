@@ -1,0 +1,95 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (14.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/runner/work/ltsim/ltsim/build-headless
+[  3%] Building CXX object CMakeFiles/ltsim_core.dir/src/core/api.cpp.o
+[ 10%] Building CXX object CMakeFiles/imgui_headless.dir/_deps/imgui-src/imgui.cpp.o
+[ 10%] Building CXX object CMakeFiles/ltsim_core.dir/src/core/http.cpp.o
+[ 13%] Building CXX object CMakeFiles/ltsim_core.dir/src/core/json.cpp.o
+[ 17%] Building CXX object CMakeFiles/ltsim_core.dir/src/core/png.cpp.o
+[ 20%] Building CXX object CMakeFiles/ltsim_core.dir/src/core/project.cpp.o
+[ 24%] Building CXX object CMakeFiles/imgui_headless.dir/_deps/imgui-src/imgui_draw.cpp.o
+[ 27%] Building CXX object CMakeFiles/imgui_headless.dir/_deps/imgui-src/imgui_tables.cpp.o
+[ 31%] Building CXX object CMakeFiles/ltsim_core.dir/src/core/schematic.cpp.o
+[ 34%] Building CXX object CMakeFiles/ltsim_core.dir/src/core/spec.cpp.o
+[ 37%] Building CXX object CMakeFiles/imgui_headless.dir/_deps/imgui-src/imgui_widgets.cpp.o
+[ 41%] Building CXX object CMakeFiles/imgui_headless.dir/_deps/imgui-src/imgui_demo.cpp.o
+[ 44%] Building CXX object CMakeFiles/ltsim_core.dir/src/core/util.cpp.o
+[ 48%] Linking CXX static library libltsim_core.a
+[ 51%] Building CXX object CMakeFiles/imgui_headless.dir/_deps/imgui-src/misc/cpp/imgui_stdlib.cpp.o
+[ 55%] Building CXX object CMakeFiles/imgui_headless.dir/_deps/implot-src/implot.cpp.o
+[ 58%] Building CXX object CMakeFiles/imgui_headless.dir/_deps/implot-src/implot_items.cpp.o
+[ 62%] Building CXX object CMakeFiles/imgui_headless.dir/_deps/implot-src/implot_demo.cpp.o
+[ 62%] Built target ltsim_core
+[ 65%] Linking CXX static library libimgui_headless.a
+[ 65%] Built target imgui_headless
+[ 68%] Building CXX object CMakeFiles/ltsim_client_headless.dir/src/main_headless.cpp.o
+[ 72%] Building CXX object CMakeFiles/ltsim_client_headless.dir/src/app/app.cpp.o
+[ 79%] Building CXX object CMakeFiles/ltsim_client_headless.dir/src/app/platform.cpp.o
+[ 79%] Building CXX object CMakeFiles/ltsim_client_headless.dir/src/app/automation.cpp.o
+[ 82%] Building CXX object CMakeFiles/ltsim_client_headless.dir/src/app/ui_main.cpp.o
+[ 86%] Building CXX object CMakeFiles/ltsim_client_headless.dir/src/app/ui_newjob.cpp.o
+[ 89%] Building CXX object CMakeFiles/ltsim_client_headless.dir/src/app/ui_jobs.cpp.o
+[ 93%] Building CXX object CMakeFiles/ltsim_client_headless.dir/src/app/ui_plots.cpp.o
+[ 96%] Building CXX object CMakeFiles/ltsim_client_headless.dir/src/app/ui_schematic.cpp.o
+[100%] Linking CXX executable ltsim_client_headless
+[100%] Built target ltsim_client_headless
+=== new job + schematic hover
+[script] server:http://127.0.0.1:18800
+[script] wait:connected
+[script] open:/home/runner/work/ltsim/ltsim/tests/fixtures/rc2/rc2.asc
+[script] wait:schematic
+[script] save:V(out)
+[script] hover:20,80
+[script] sleep:0.5
+[script] screenshot:/home/runner/work/ltsim/ltsim/ci-out/screenshots/1_new_job_schematic.png
+[screenshot] /home/runner/work/ltsim/ltsim/ci-out/screenshots/1_new_job_schematic.png (1600x1000)
+[script] quit
+=== sweep, waveforms, sweep plot
+[script] server:http://127.0.0.1:18800
+[script] wait:connected
+[script] open:/home/runner/work/ltsim/ltsim/tests/fixtures/rc2/rc2.asc
+[script] wait:schematic
+[script] sweep:R=500,1k,2k,4k
+[script] meas:.meas tran vpk MAX V(out)
+[script] submit
+[script] wait:jobdone
+[script] select-runs:all
+[script] probe:V(out)
+[script] probe:V(n001)
+[script] wait:traces
+[script] mode:job
+[script] wait:schematic
+[script] hover:-56,70
+[script] sleep:0.5
+[script] screenshot:/home/runner/work/ltsim/ltsim/ci-out/screenshots/2_sweep_waveforms.png
+[screenshot] /home/runner/work/ltsim/ltsim/ci-out/screenshots/2_sweep_waveforms.png (1600x1000)
+[script] hover:-
+[script] focus:Sweep Plot
+[script] sleep:0.3
+[script] screenshot:/home/runner/work/ltsim/ltsim/ci-out/screenshots/3_sweep_plot.png
+[screenshot] /home/runner/work/ltsim/ltsim/ci-out/screenshots/3_sweep_plot.png (1600x1000)
+[script] mode:new
+[script] tab:Sweep
+[script] sleep:0.3
+[script] screenshot:/home/runner/work/ltsim/ltsim/ci-out/screenshots/4_new_job_sweep_tab.png
+[screenshot] /home/runner/work/ltsim/ltsim/ci-out/screenshots/4_new_job_sweep_tab.png (1600x1000)
+[script] tab:Measure
+[script] sleep:0.3
+[script] screenshot:/home/runner/work/ltsim/ltsim/ci-out/screenshots/5_measure_tab.png
+[screenshot] /home/runner/work/ltsim/ltsim/ci-out/screenshots/5_measure_tab.png (1600x1000)
+[script] quit
+total 31260
+-rw-r--r-- 1 runner runner 6401553 Dec 11 00:41 1_new_job_schematic.png
+-rw-r--r-- 1 runner runner 6401553 Dec 11 00:41 2_sweep_waveforms.png
+-rw-r--r-- 1 runner runner 6401553 Dec 11 00:41 3_sweep_plot.png
+-rw-r--r-- 1 runner runner 6401553 Dec 11 00:41 4_new_job_sweep_tab.png
+-rw-r--r-- 1 runner runner 6401553 Dec 11 00:42 5_measure_tab.png

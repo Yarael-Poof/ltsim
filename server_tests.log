@@ -1,0 +1,20 @@
+test_cancel (__main__.TestEndToEnd.test_cancel) ... ok
+test_schematic_endpoints (__main__.TestEndToEnd.test_schematic_endpoints) ... ok
+test_sweep_job (__main__.TestEndToEnd.test_sweep_job) ... ok
+test_parse (__main__.TestLog.test_parse) ... ok
+test_build (__main__.TestNetlist.test_build) ... ok
+test_missing_component (__main__.TestNetlist.test_missing_component) ... ok
+test_suffixes (__main__.TestNumbers.test_suffixes) ... ok
+test_ac_complex_binary (__main__.TestRaw.test_ac_complex_binary) ... ok
+test_ascii_stepped (__main__.TestRaw.test_ascii_stepped) ... ok
+test_double_fastaccess (__main__.TestRaw.test_double_fastaccess) ... ok
+test_bjt_currents_and_missing (__main__.TestSchematic.test_bjt_currents_and_missing) ... ok
+test_rc2 (__main__.TestSchematic.test_rc2) ... ok
+test_xform (__main__.TestSchematic.test_xform) ... ok
+test_forms (__main__.TestSweep.test_forms) ... ok
+test_grid_zip (__main__.TestSweep.test_grid_zip) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 3.682s
+
+OK
