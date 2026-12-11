@@ -1,33 +1,62 @@
 name: ci
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # ci/publish.sh pushes logs + screenshots to the ci-linux / ci-windows branches
 
 jobs:
   linux:
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
+      - run: mkdir -p ci-out
       - name: Packages
-        run: sudo apt-get update && sudo apt-get install -y libglfw3-dev libgl1-mesa-dev xvfb python3-numpy fonts-dejavu-core
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libglfw3-dev libgl1-mesa-dev xvfb python3-numpy fonts-dejavu-core
       - name: Server tests
-        run: python3 tests/test_ltsim.py
+        run: python3 tests/test_ltsim.py 2>&1 | tee ci-out/server_tests.log
       - name: Client core tests
-        run: sh client_imgui/tests/run_tests.sh
+        run: sh client_imgui/tests/run_tests.sh 2>&1 | tee ci-out/core_tests.log
       - name: GLFW build + screenshots
-        run: sh ci/screenshots.sh screenshots
+        run: sh ci/screenshots.sh ci-out/screenshots 2>&1 | tee ci-out/glfw_build.log
+      - name: Publish to ci-linux branch
+        if: always() && github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash ci/publish.sh ci-out ci-linux
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: screenshots
-          path: screenshots
+          name: linux-output
+          path: ci-out
 
   windows:
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
+      - run: mkdir -p ci-out
       - name: Configure
-        run: cmake -S client_imgui -B build
+        run: cmake -S client_imgui -B build 2>&1 | tee ci-out/configure.log
       - name: Build
-        run: cmake --build build --config Release
+        run: cmake --build build --config Release -- -v:minimal 2>&1 | tee ci-out/build.log
+      - name: Collect exe
+        run: cp build/Release/ltsim_client.exe ci-out/
+      - name: Publish to ci-windows branch
+        if: always() && github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash ci/publish.sh ci-out ci-windows
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ltsim_client-windows
-          path: build/Release/ltsim_client.exe
+          path: ci-out
