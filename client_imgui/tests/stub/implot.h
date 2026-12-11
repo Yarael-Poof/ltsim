@@ -10,6 +10,9 @@ enum { ImPlotLineFlags_SkipNaN = 1 << 12 };
 enum { ImPlotLocation_NorthEast = 9 };
 enum { ImPlotScale_Linear = 0, ImPlotScale_Time, ImPlotScale_Log10, ImPlotScale_SymLog };
 typedef int (*ImPlotFormatter)(double value, char* buff, int size, void* user_data);
+enum { ImPlotProp_Marker = 6, ImPlotProp_MarkerSize = 7, ImPlotProp_Flags = 16 };
+enum { ImPlotMarker_Circle = 0 };
+struct ImPlotSpec { ImPlotSpec() {} template <typename... Args> ImPlotSpec(Args... args) { static_assert(sizeof...(Args) % 2 == 0, "pairs"); } };
 namespace ImPlot {
 bool BeginPlot(const char* title, const ImVec2& size = ImVec2(-1, 0), ImPlotFlags flags = 0); void EndPlot();
 bool BeginSubplots(const char* title, int rows, int cols, const ImVec2& size, ImPlotSubplotFlags flags = 0, float* row_ratios = nullptr, float* col_ratios = nullptr);
@@ -20,6 +23,5 @@ void SetupAxisScale(ImAxis axis, ImPlotScale scale);
 void SetupAxes(const char* x_label, const char* y_label, ImPlotAxisFlags x_flags = 0, ImPlotAxisFlags y_flags = 0);
 void SetupLegend(ImPlotLocation location, int flags = 0);
 void SetAxes(ImAxis x_axis, ImAxis y_axis);
-template <typename T> void PlotLine(const char* label, const T* xs, const T* ys, int count, ImPlotLineFlags flags = 0, int offset = 0, int stride = sizeof(T));
-template <typename T> void PlotScatter(const char* label, const T* xs, const T* ys, int count, ImPlotScatterFlags flags = 0, int offset = 0, int stride = sizeof(T));
+template <typename T> void PlotLine(const char* label, const T* xs, const T* ys, int count, const ImPlotSpec& spec = ImPlotSpec());
 }

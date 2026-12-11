@@ -6,15 +6,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # static MSVC runtime: the .exe runs on any Windows PC without the VC++ redistributable
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-# Dear ImGui (docking branch) and ImPlot are downloaded at configure time.
-# Once a build works, pin both to the commits you got, e.g.
-#   cmake -B build -DLTSIM_IMGUI_TAG=<sha> -DLTSIM_IMPLOT_TAG=<sha>
-set(LTSIM_IMGUI_TAG "docking" CACHE STRING "Dear ImGui git tag/branch/commit (must be a docking build)")
-set(LTSIM_IMPLOT_TAG "master" CACHE STRING "ImPlot git tag/branch/commit")
+# Dear ImGui (docking branch) and ImPlot are downloaded at configure time, pinned to
+# commits known to build together (ImPlot v1.0 uses ImPlotSpec, not per-call flags).
+set(LTSIM_IMGUI_TAG "a3ba4366f29501e47f6e8096c244179eb66ff317" CACHE STRING "Dear ImGui commit (docking branch)")
+set(LTSIM_IMPLOT_TAG "72de27832d1e6299bcc930ce01073d899d420392" CACHE STRING "ImPlot commit")
 
 include(FetchContent)
-FetchContent_Declare(imgui GIT_REPOSITORY https://github.com/ocornut/imgui.git GIT_TAG ${LTSIM_IMGUI_TAG} GIT_SHALLOW TRUE)
-FetchContent_Declare(implot GIT_REPOSITORY https://github.com/epezent/implot.git GIT_TAG ${LTSIM_IMPLOT_TAG} GIT_SHALLOW TRUE)
+FetchContent_Declare(imgui GIT_REPOSITORY https://github.com/ocornut/imgui.git GIT_TAG ${LTSIM_IMGUI_TAG})
+FetchContent_Declare(implot GIT_REPOSITORY https://github.com/epezent/implot.git GIT_TAG ${LTSIM_IMPLOT_TAG})
 FetchContent_MakeAvailable(imgui implot)  # neither repo has a CMakeLists, so this only downloads
 
 # ---- portable core (no GUI): HTTP, JSON, API, spec, project bundling

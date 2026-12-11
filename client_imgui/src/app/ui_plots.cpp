@@ -145,7 +145,7 @@ void App::drawWaveforms() {
                 for (size_t k = 0; k < seg.size(); ++k) {
                     // same label for every step keeps one legend entry and one colour per line
                     ImPlot::PlotLine(l.label.c_str(), l.rt->x.data() + seg[k].first, l.td->re.data() + seg[k].first,
-                                     seg[k].second, ImPlotLineFlags_SkipNaN);
+                                     seg[k].second, ImPlotSpec(ImPlotProp_Flags, ImPlotLineFlags_SkipNaN));
                 }
             }
             ImPlot::EndPlot();
@@ -172,7 +172,7 @@ void App::drawWaveforms() {
                     }
                     for (const auto& sg : segments(*l.rt))
                         ImPlot::PlotLine(l.label.c_str(), l.rt->x.data() + sg.first, y.data() + sg.first, sg.second,
-                                         ImPlotLineFlags_SkipNaN);
+                                         ImPlotSpec(ImPlotProp_Flags, ImPlotLineFlags_SkipNaN));
                 }
                 ImPlot::EndPlot();
             }
@@ -241,8 +241,8 @@ void App::drawSweepPlot() {
             std::sort(pts.begin(), pts.end());
             std::vector<double> xs, ys;
             for (auto& p : pts) { xs.push_back(p.first); ys.push_back(p.second); }
-            ImPlot::PlotLine(label.c_str(), xs.data(), ys.data(), int(xs.size()));
-            ImPlot::PlotScatter(label.c_str(), xs.data(), ys.data(), int(xs.size()));
+            ImPlot::PlotLine(label.c_str(), xs.data(), ys.data(), int(xs.size()),
+                             ImPlotSpec(ImPlotProp_Marker, ImPlotMarker_Circle, ImPlotProp_MarkerSize, 4.0f));
         }
         ImPlot::EndPlot();
     }
