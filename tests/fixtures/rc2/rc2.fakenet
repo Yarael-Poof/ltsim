@@ -1,0 +1,10 @@
+* rc2.asc
+V1 in 0 SINE(0 1 1k)
+R1 N001 in {R}
+C1 N001 0 100n
+R2 out N001 1k
+C2 out 0 {C}
+.param R=1k C=100n
+.tran 5m
+.backanno
+.end

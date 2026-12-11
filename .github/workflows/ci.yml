@@ -1,0 +1,33 @@
+name: ci
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages
+        run: sudo apt-get update && sudo apt-get install -y libglfw3-dev libgl1-mesa-dev xvfb python3-numpy fonts-dejavu-core
+      - name: Server tests
+        run: python3 tests/test_ltsim.py
+      - name: Client core tests
+        run: sh client_imgui/tests/run_tests.sh
+      - name: GLFW build + screenshots
+        run: sh ci/screenshots.sh screenshots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S client_imgui -B build
+      - name: Build
+        run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ltsim_client-windows
+          path: build/Release/ltsim_client.exe
