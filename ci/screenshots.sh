@@ -5,7 +5,7 @@
 set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=$(mkdir -p "${1:-$ROOT/docs/screenshots}" && cd "${1:-$ROOT/docs/screenshots}" && pwd)
-BUILD=${BUILD:-$ROOT/build-glfw}
+BUILD=${BUILD:-$ROOT/build-headless}
 PORT=${PORT:-18800}
 
 [ -n "$PREBUILT" ] || cmake -S "$ROOT/client_imgui" -B "$BUILD" -DCMAKE_BUILD_TYPE=Release -DLTSIM_GLFW=OFF

@@ -27,8 +27,8 @@ jobs:
         run: sh ci/screenshots.sh ci-out/screenshots 2>&1 | tee ci-out/screenshots.log
       - name: GLFW client build
         run: |
-          cmake -S client_imgui -B build-glfw -DCMAKE_BUILD_TYPE=Release -DLTSIM_HEADLESS=OFF 2>&1 | tee ci-out/glfw_build.log
-          cmake --build build-glfw -j4 --target ltsim_client_glfw 2>&1 | tee -a ci-out/glfw_build.log
+          cmake -S client_imgui -B build-gl -DCMAKE_BUILD_TYPE=Release -DLTSIM_GLFW=ON -DLTSIM_HEADLESS=OFF 2>&1 | tee ci-out/glfw_build.log
+          cmake --build build-gl -j4 --target ltsim_client_glfw 2>&1 | tee -a ci-out/glfw_build.log
       - name: Publish to ci-linux branch
         if: always() && github.event_name != 'pull_request'
         env:
