@@ -73,7 +73,10 @@ void App::drawSchematic() {
     ImGui::SameLine();
 
     SchState& st = schMode_ == 0 ? schNew_ : schJob_;
-    if (schMode_ == 1 && !selJob_.empty() && st.key != selJob_ && !st.loading) requestSchematicJob();
+    // wait until the server has netlisted the job, or the net names would be missing
+    if (schMode_ == 1 && !selJob_.empty() && st.key != selJob_ && !st.loading && haveDetail_ && detail_.id == selJob_ &&
+        detail_.state != "preparing")
+        requestSchematicJob();
 
     const char* empty = nullptr;
     if (schMode_ == 0 && schematicPath_.empty()) empty = "Open a schematic (File > Open, or drop an .asc on the window).";

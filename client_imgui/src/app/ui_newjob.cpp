@@ -108,9 +108,9 @@ void App::drawNewJob() {
             if (ImGui::SmallButton("Rescan")) reloadProject();
             ImGui::Unindent();
         }
-        ImGui::SetNextItemWidth(ImGui::GetFontSize() * 14);
+        float lw = ImGui::CalcTextSize("Job name").x + ImGui::GetStyle().ItemInnerSpacing.x;
+        ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - lw);
         ImGui::InputText("Job name", &jobName_);
-        ImGui::SameLine();
         ImGui::SetNextItemWidth(ImGui::GetFontSize() * 6);
         ImGui::InputInt("Priority", &priority_);
         helpMarker("Higher priority jobs' runs start first.");
@@ -121,13 +121,21 @@ void App::drawNewJob() {
     float footer = ImGui::GetFrameHeightWithSpacing() * 2.2f;
     if (ImGui::BeginChild("##spec", ImVec2(0, -footer))) {
         if (ImGui::BeginTabBar("##tabs", ImGuiTabBarFlags_FittingPolicyScroll)) {
-            if (ImGui::BeginTabItem("Analysis")) { drawNewJobAnalysis(); ImGui::EndTabItem(); }
-            if (ImGui::BeginTabItem("Solver")) { drawNewJobSolver(); ImGui::EndTabItem(); }
-            if (ImGui::BeginTabItem("Signals")) { drawNewJobSignals(); ImGui::EndTabItem(); }
-            if (ImGui::BeginTabItem("Measure")) { drawNewJobMeasure(); ImGui::EndTabItem(); }
-            if (ImGui::BeginTabItem("Params")) { drawNewJobParams(); ImGui::EndTabItem(); }
-            if (ImGui::BeginTabItem("Sweep")) { drawNewJobSweep(); ImGui::EndTabItem(); }
-            if (ImGui::BeginTabItem("Advanced")) { drawNewJobAdvanced(); ImGui::EndTabItem(); }
+            auto tab = [&](const char* name, void (App::*draw)()) {
+                ImGuiTabItemFlags f = wantTab_ == name ? ImGuiTabItemFlags_SetSelected : 0;
+                if (ImGui::BeginTabItem(name, nullptr, f)) {
+                    (this->*draw)();
+                    ImGui::EndTabItem();
+                }
+            };
+            tab("Analysis", &App::drawNewJobAnalysis);
+            tab("Solver", &App::drawNewJobSolver);
+            tab("Signals", &App::drawNewJobSignals);
+            tab("Measure", &App::drawNewJobMeasure);
+            tab("Params", &App::drawNewJobParams);
+            tab("Sweep", &App::drawNewJobSweep);
+            tab("Advanced", &App::drawNewJobAdvanced);
+            wantTab_.clear();
             ImGui::EndTabBar();
         }
     }

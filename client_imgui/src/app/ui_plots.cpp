@@ -127,15 +127,23 @@ void App::drawWaveforms() {
         return seg;
     };
 
+    // re-fit the axes whenever the set of plotted lines changes; the user can zoom freely otherwise
+    std::string sig = selJob_;
+    for (const auto& l : lines) sig += "|" + l.label + ":" + std::to_string(l.td->re.size());
+    if (sig != lastPlotSig_) {
+        ImPlot::SetNextAxesToFit();
+        lastPlotSig_ = sig;
+    }
+
     ImVec2 avail = ImGui::GetContentRegionAvail();
     if (!cplx) {
         if (ImPlot::BeginPlot("##wave", avail)) {
             ImPlot::SetupAxis(ImAxis_X1, signals_.axis.c_str());
             ImPlot::SetupAxisFormat(ImAxis_X1, engFormatter, xUnit);
-            ImPlot::SetupAxis(ImAxis_Y1, nullptr, ImPlotAxisFlags_AutoFit);
+            ImPlot::SetupAxis(ImAxis_Y1, nullptr);
             ImPlot::SetupAxisFormat(ImAxis_Y1, engFormatter, const_cast<char*>(anyV || !anyI ? unitV : unitA));
             if (split) {
-                ImPlot::SetupAxis(ImAxis_Y2, nullptr, ImPlotAxisFlags_AuxDefault | ImPlotAxisFlags_AutoFit);
+                ImPlot::SetupAxis(ImAxis_Y2, nullptr, ImPlotAxisFlags_AuxDefault);
                 ImPlot::SetupAxisFormat(ImAxis_Y2, engFormatter, const_cast<char*>(unitA));
             }
             ImPlot::SetupLegend(ImPlotLocation_NorthEast);
@@ -152,14 +160,17 @@ void App::drawWaveforms() {
         }
     } else {
         int rows = bodePhase_ ? 2 : 1;
+        bool fitBode = false;  // subplots: SetNextAxesToFit applies to the next plot only
+        if (lastBodeSig_ != lastPlotSig_) { fitBode = true; lastBodeSig_ = lastPlotSig_; }
         static float ratios[] = {0.62f, 0.38f};
         if (ImPlot::BeginSubplots("##bode", rows, 1, avail, ImPlotSubplotFlags_LinkAllX, rows == 2 ? ratios : nullptr)) {
             for (int part = 0; part < rows; ++part) {
+                if (fitBode) ImPlot::SetNextAxesToFit();  // must precede BeginPlot
                 if (!ImPlot::BeginPlot(part == 0 ? "##mag" : "##phase")) continue;
                 ImPlot::SetupAxis(ImAxis_X1, part == rows - 1 ? signals_.axis.c_str() : nullptr);
                 if (isFreq) ImPlot::SetupAxisScale(ImAxis_X1, ImPlotScale_Log10);
                 ImPlot::SetupAxisFormat(ImAxis_X1, engFormatter, xUnit);
-                ImPlot::SetupAxis(ImAxis_Y1, part == 0 ? "dB" : "deg", ImPlotAxisFlags_AutoFit);
+                ImPlot::SetupAxis(ImAxis_Y1, part == 0 ? "dB" : "deg");
                 if (part == 0) ImPlot::SetupLegend(ImPlotLocation_NorthEast);
                 for (const auto& l : lines) {
                     const auto& re = l.td->re;

@@ -74,6 +74,21 @@ if(NOT WIN32 AND LTSIM_GLFW)
     target_link_libraries(ltsim_client_glfw PRIVATE ltsim_core imgui_glfw)
 endif()
 
+# ---- headless client (any OS, no window/GPU): software-rendered scripted screenshots
+option(LTSIM_HEADLESS "Build the headless screenshot client" ON)
+if(LTSIM_HEADLESS)
+    add_library(imgui_headless STATIC ${IMGUI_CORE_SOURCES})
+    target_include_directories(imgui_headless PUBLIC ${imgui_SOURCE_DIR} ${implot_SOURCE_DIR})
+    if(MSVC)
+        target_compile_options(imgui_headless PRIVATE /utf-8)
+    endif()
+    add_executable(ltsim_client_headless src/main_headless.cpp ${LTSIM_APP_SOURCES})
+    target_link_libraries(ltsim_client_headless PRIVATE ltsim_core imgui_headless)
+    if(WIN32)
+        target_link_libraries(ltsim_client_headless PRIVATE comdlg32 shell32 ole32)
+    endif()
+endif()
+
 # ---- core tests (any OS): needs python3 + the ltsim server, see tests/run_tests.sh
 option(LTSIM_BUILD_TESTS "Build test_core" OFF)
 if(LTSIM_BUILD_TESTS)

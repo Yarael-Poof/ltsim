@@ -5,6 +5,7 @@
 #include <filesystem>
 
 #include "../core/util.h"
+#include "implot.h"
 #include "platform.h"
 
 namespace fs = std::filesystem;
@@ -18,6 +19,7 @@ App::App(bool persistSettings) : sh_(std::make_shared<Shared>()), persist_(persi
         sh_->url = serverUrl_;
     }
     std::thread(pollLoop, sh_).detach();
+    ImPlot::GetStyle().FitPadding = ImVec2(0.03f, 0.08f);  // keep end markers/peaks off the plot border
 }
 
 App::~App() {
@@ -434,8 +436,13 @@ void App::requestSignals(int run) {
                                   for (const auto& s : signals_.signals)
                                       if (selSignals_.count(s.name)) keep.insert(s.name);
                                   selSignals_ = keep;
-                                  if (fresh && selSignals_.empty() && !signals_.signals.empty())
-                                      selSignals_.insert(signals_.signals.front().name);
+                                  if (fresh && selSignals_.empty() && !signals_.signals.empty()) {
+                                      // start with V(out) if there is one, else the first signal
+                                      std::string pick = signals_.signals.front().name;
+                                      for (const auto& sg : signals_.signals)
+                                          if (util::lower(sg.name) == "v(out)") pick = sg.name;
+                                      selSignals_.insert(pick);
+                                  }
                               });
 }
 

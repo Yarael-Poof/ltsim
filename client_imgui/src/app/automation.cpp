@@ -13,7 +13,7 @@
 //   save:SIG              add to .save               sweep:NAME=a,b,c add a list sweep
 //   meas:LINE             add a .meas line           param:NAME=VAL   .param override
 //   mode:new|job          schematic mode             hover:X,Y        fake mouse hover (schematic units)
-//   focus:WINDOW          bring a window/tab to front
+//   focus:WINDOW          bring a window/tab to front tab:NAME         select a New Job tab (Sweep, ...)
 //   sleep:SECONDS         wait                       screenshot:PATH  write the next frame as PNG
 //   echo:TEXT             print                      quit             exit (code 0 unless a step failed)
 #include <cstdio>
@@ -82,6 +82,7 @@ void App::scriptTick() {
             waitUntil(haveDetail_ && !selJob_.empty() && !detail_.active() && !detail_.runs.empty(), 120);
         }
         else if (arg == "traces") {
+            requestTraces();
             bool ready = traceLoading_.empty() && !signalsLoading_ && el > 0.3;
             for (int r : selRuns_) {
                 auto it = traceCache_.find(selJob_ + "|" + std::to_string(r));
@@ -113,6 +114,7 @@ void App::scriptTick() {
     else if (cmd == "probe") {
         int active = selRuns_.empty() ? -1 : *selRuns_.begin();
         std::string key = selJob_ + "|" + std::to_string(active);
+        if (active >= 0 && signalsKey_ != key) requestSignals(active);  // works even if Waveforms is hidden
         if (active < 0 || signalsKey_ != key || signalsLoading_) return waitUntil(false);
         int before = int(selSignals_.size());
         int saveMode = schMode_;
@@ -151,6 +153,7 @@ void App::scriptTick() {
         next();
     }
     else if (cmd == "focus") { ImGui::SetWindowFocus(arg.c_str()); next(); }
+    else if (cmd == "tab") { wantTab_ = arg; next(); }
     else if (cmd == "sleep") waitUntil(el >= std::atof(arg.c_str()), 1e9);
     else if (cmd == "screenshot") {
         if (el < 0.25) return;  // let a few frames settle (layout, fonts)

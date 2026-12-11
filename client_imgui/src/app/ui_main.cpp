@@ -61,12 +61,14 @@ void App::drawDockspace() {
         ImGui::DockBuilderDockWindow(kWinQueue, midTop);
         ImGui::DockBuilderDockWindow(kWinResults, midBot);
         ImGui::DockBuilderDockWindow(kWinSchematic, rightTop);
+        ImGui::DockBuilderDockWindow(kWinWaves, rightBot);
         ImGui::DockBuilderDockWindow(kWinSweep, rightBot);
-        ImGui::DockBuilderDockWindow(kWinWaves, rightBot);  // docked last = front tab
         ImGui::DockBuilderFinish(dockId);
+        focusWavesIn_ = 2;  // windows exist after one frame; then bring Waveforms to the front of its tab bar
     }
     ImGui::DockSpace(dockId, ImVec2(0, 0));
     ImGui::End();
+    if (focusWavesIn_ > 0 && --focusWavesIn_ == 0) ImGui::SetWindowFocus(kWinWaves);
 
     // status line
     ImGui::SetNextWindowPos(ImVec2(vp->WorkPos.x, vp->WorkPos.y + vp->WorkSize.y - statusH));

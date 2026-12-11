@@ -27,15 +27,18 @@ enum { ImGuiTableColumnFlags_DefaultSort = 8, ImGuiTableColumnFlags_WidthStretch
 enum { ImGuiSelectableFlags_SpanAllColumns = 2, ImGuiSelectableFlags_AllowOverlap = 16 };
 enum { ImGuiInputTextFlags_EnterReturnsTrue = 32, ImGuiInputTextFlags_ReadOnly = 1 << 14 };
 enum { ImGuiTabBarFlags_FittingPolicyScroll = 1 << 7 };
+typedef int ImGuiTabItemFlags;
+enum { ImGuiTabItemFlags_SetSelected = 2 };
 enum { ImGuiDockNodeFlags_DockSpace = 1 << 10 };
 enum { ImGuiCond_FirstUseEver = 4 };
+enum { ImGuiCol_PlotHistogram = 42 };
 enum { ImGuiStyleVar_WindowPadding = 2, ImGuiStyleVar_WindowBorderSize = 4 };
 enum { ImGuiDir_Left = 0, ImGuiDir_Right = 1, ImGuiDir_Up = 2, ImGuiDir_Down = 3 };
 enum { ImGuiSortDirection_None = 0, ImGuiSortDirection_Ascending = 1, ImGuiSortDirection_Descending = 2 };
 struct ImGuiTableColumnSortSpecs { ImGuiID ColumnUserID; short ColumnIndex; short SortOrder; ImGuiSortDirection SortDirection; };
 struct ImGuiTableSortSpecs { const ImGuiTableColumnSortSpecs* Specs; int SpecsCount; bool SpecsDirty; };
 struct ImGuiViewport { ImGuiID ID; ImVec2 Pos, Size, WorkPos, WorkSize; };
-struct ImGuiStyle { ImVec2 FramePadding, ItemSpacing; float WindowRounding, FrameRounding, TabRounding; void ScaleAllSizes(float); };
+struct ImGuiStyle { ImVec2 FramePadding, ItemSpacing, ItemInnerSpacing; float WindowRounding, FrameRounding, TabRounding; void ScaleAllSizes(float); };
 struct ImGuiIO { bool KeyCtrl, KeyShift; ImGuiConfigFlags ConfigFlags; const char* IniFilename; float MouseWheel; ImVec2 MouseDelta, MousePos; };
 typedef unsigned int ImU32;
 typedef int ImDrawFlags, ImGuiButtonFlags, ImGuiMouseButton;
@@ -94,6 +97,7 @@ void OpenPopup(const char* id, int flags = 0); void CloseCurrentPopup(); void En
 bool BeginMainMenuBar(); void EndMainMenuBar(); bool BeginMenu(const char* label, bool enabled = true); void EndMenu();
 bool MenuItem(const char* label, const char* shortcut = nullptr, bool selected = false, bool enabled = true);
 void BeginDisabled(bool disabled = true); void EndDisabled();
+void PushStyleColor(int idx, const ImVec4& col); void PopStyleColor(int count = 1);
 const char* GetClipboardText(); void SetClipboardText(const char* text);
 bool InvisibleButton(const char* id, const ImVec2& size, ImGuiButtonFlags flags = 0); bool IsItemActive();
 bool IsMouseDragging(ImGuiMouseButton b, float lock = -1.0f); bool IsMouseClicked(ImGuiMouseButton b, bool repeat = false);

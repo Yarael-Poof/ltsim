@@ -28,20 +28,21 @@ static void onDrop(GLFWwindow*, int n, const char** paths) {
 int main(int argc, char** argv) {
     int width = 1600, height = 1000;
     float scale = 1.0f;
-    std::string script;
+    std::string script, server;
     for (int i = 1; i < argc; ++i) {
         std::string a = argv[i];
         auto val = [&]() { return i + 1 < argc ? std::string(argv[++i]) : std::string(); };
         if (a == "--size") std::sscanf(val().c_str(), "%dx%d", &width, &height);
         else if (a == "--scale") scale = float(std::atof(val().c_str()));
         else if (a == "--script") script = val();
-        else if (a == "--server") script = "server:" + val() + (script.empty() ? "" : ";" + script);
+        else if (a == "--server") server = val();
         else {
             std::fprintf(stderr, "usage: %s [--size WxH] [--scale F] [--server URL] [--script \"cmd;cmd;...\"]\n", argv[0]);
             return 2;
         }
     }
 
+    if (!server.empty()) script = "server:" + server + (script.empty() ? "" : ";" + script);
     glfwSetErrorCallback([](int e, const char* d) { std::fprintf(stderr, "GLFW error %d: %s\n", e, d); });
     if (!glfwInit()) return 1;
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);

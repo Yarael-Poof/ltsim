@@ -105,6 +105,7 @@ private:
     std::string urlEdit_;
     std::string lastDir_;
     bool firstFrame_ = true;
+    int focusWavesIn_ = 0;
 
     // server state (UI thread)
     bool connected_ = false;
@@ -133,6 +134,7 @@ private:
     MeasForm measForm_;
     std::string newSave_;
     std::string newDirective_;
+    std::string wantTab_;  // select this New Job tab next frame (automation)
     std::string submitMsg_;
     bool submitting_ = false;
 
@@ -146,6 +148,7 @@ private:
     std::set<std::string> traceLoading_;           // key "job|run|signal"
     int maxPoints_ = 20000;
     bool bodePhase_ = true;
+    std::string lastPlotSig_, lastBodeSig_;
 
     // sweep plot
     int sweepX_ = 0, sweepY_ = 0;

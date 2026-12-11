@@ -76,7 +76,11 @@ void App::drawQueue() {
             float frac = j.nRuns ? float(j.finishedRuns()) / float(j.nRuns) : 0.0f;
             std::string ov = std::to_string(j.finishedRuns()) + "/" + std::to_string(j.nRuns);
             if (j.count("running")) ov += "  (" + std::to_string(j.count("running")) + " running)";
+            ImVec4 bar = j.count("failed") ? ImVec4(0.75f, 0.35f, 0.3f, 1) : j.state == "done" ? ImVec4(0.25f, 0.55f, 0.3f, 1)
+                                                                                    : ImVec4(0.25f, 0.45f, 0.75f, 1);
+            ImGui::PushStyleColor(ImGuiCol_PlotHistogram, bar);
             ImGui::ProgressBar(frac, ImVec2(-FLT_MIN, 0), ov.c_str());
+            ImGui::PopStyleColor();
             ImGui::TableNextColumn();
             if (j.count("failed")) ImGui::TextColored(stateColor("failed"), "%d", j.count("failed"));
             ImGui::TableNextColumn();

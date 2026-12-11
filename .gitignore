@@ -3,5 +3,3 @@ __pycache__/
 build/
 build-*/
 ltsim_data/
-docs/screenshots/*.png
-!docs/screenshots/.gitkeep
