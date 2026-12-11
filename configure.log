@@ -1,0 +1,10 @@
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (39.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/a/ltsim/ltsim/build

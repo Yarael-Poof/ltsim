@@ -1,0 +1,40 @@
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/ltsim/ltsim/client_imgui/CMakeLists.txt
+  imgui.cpp
+  imgui_draw.cpp
+  imgui_tables.cpp
+  imgui_widgets.cpp
+  imgui_demo.cpp
+  imgui_stdlib.cpp
+  implot.cpp
+  implot_items.cpp
+  implot_demo.cpp
+  imgui_impl_win32.cpp
+  imgui_impl_dx11.cpp
+  Generating Code...
+  imgui_lib.vcxproj -> D:\a\ltsim\ltsim\build\Release\imgui_lib.lib
+  Building Custom Rule D:/a/ltsim/ltsim/client_imgui/CMakeLists.txt
+  api.cpp
+  http.cpp
+  json.cpp
+  png.cpp
+  project.cpp
+  schematic.cpp
+  spec.cpp
+  util.cpp
+  Generating Code...
+  ltsim_core.vcxproj -> D:\a\ltsim\ltsim\build\Release\ltsim_core.lib
+  Building Custom Rule D:/a/ltsim/ltsim/client_imgui/CMakeLists.txt
+  main_win32.cpp
+  app.cpp
+  automation.cpp
+  platform.cpp
+  ui_main.cpp
+  ui_newjob.cpp
+  ui_jobs.cpp
+  ui_plots.cpp
+  ui_schematic.cpp
+  Generating Code...
+  ltsim_client.vcxproj -> D:\a\ltsim\ltsim\build\Release\ltsim_client.exe
